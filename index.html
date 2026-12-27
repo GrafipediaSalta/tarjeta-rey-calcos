@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rey Calcos · Calcos, vinilos y tornasolados · El Quebrachal</title>
-<meta name="description" content="Calcos de vinilo, tornasoladas, DTF UV y con laca sectorizada. Kits para motos, planchas A4 y personalizadas. El Quebrachal, Anta, Salta. Envíos por cadete y Correo Argentino.">
+<meta name="description" content="Calcos de vinilo, tornasoladas, DTF UV y con laca sectorizada. Kits para motos, planchas A4 y personalizadas. El Quebrachal, Anta, Salta. Envíos a todo el país por Correo Argentino y por cadete en la zona de Anta.">
 <meta property="og:title" content="Rey Calcos">
 <meta property="og:description" content="Calcos, vinilos, tornasolados y kits para motos. Armá tu pedido y mandalo por WhatsApp.">
 <meta property="og:type" content="website">
@@ -338,7 +338,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <section class="aparece">
     <p class="ojo">03 · Planchas</p>
     <h2>Planchas <span class="holo-txt">A4</span></h2>
-    <p class="bajada">Vinilo común. El precio cambia según la cantidad de calcos que trae cada plancha.</p>
+    <p class="bajada">Vinilo común: el precio cambia según la cantidad de calcos que trae. O armá la tuya en DTF UV.</p>
     <div class="grilla" id="g-planchas"></div>
   </section>
 
@@ -346,7 +346,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <section class="aparece">
     <p class="ojo">04 · Más</p>
     <h2>Y <span class="holo-txt">también</span></h2>
-    <p class="bajada">Calendarios 2027 y calcos de los pueblos de Anta.</p>
+    <p class="bajada">Cuadros con tus fotos, calendarios 2027 y calcos de los pueblos de Anta.</p>
     <div class="grilla" id="g-mas"></div>
   </section>
 
@@ -417,12 +417,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="info">
       <div class="caja">
         <h3>📍 Dirección</h3>
-        <p>Fonavi 9, Mz 03, Casa 07<br>El Quebrachal, Anta, Salta</p>
+        <p>Barrio Fonavi 9 (40 viviendas), Mz 03, Casa 07<br>El Quebrachal, Anta, Salta</p>
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fonavi%209%20El%20Quebrachal%20Anta%20Salta">Cómo llegar</a>
       </div>
       <div class="caja">
         <h3>🛵 Envíos</h3>
-        <p>Por cadete y por Correo Argentino.</p>
+        <p>A todo el país por Correo Argentino, y por cadete en la zona de Anta.</p>
       </div>
       <div class="caja">
         <h3>💵 Pagos</h3>
@@ -476,13 +476,15 @@ const CATALOGO = {
     {id:"tp", nombre:"Tornasoladas premium", det:"6x6 cm", precio:1500, foto:"tornasol-premium", tipo:"Tornasolado", tag:"Brillo", pide:"¿Qué diseño querés?"},
     {id:"ti", nombre:"Tornasoladas ice", det:"6x6 cm", precio:1500, foto:"tornasol-ice", tipo:"Tornasolado", pide:"¿Qué diseño querés?"},
     {id:"du", nombre:"DTF UV", det:"6x6 cm", precio:1500, foto:"dtfuv", tipo:"DTF UV", pide:"¿Qué diseño querés?"},
-    {id:"la", nombre:"Con laca sectorizada", det:"6x6 cm · vinilo común o con laca", precio:1500, foto:"laca-1", fotos:["laca-2","laca-3","laca-4"], tipo:"Laca", tag:"Efecto", ancha:true, pide:"¿Qué diseño querés?"},
+    {id:"la", nombre:"Con laca sectorizada", det:"6x6 cm · vinilo común o con laca", precio:1500, foto:"laca-1", fotos:["laca-2","laca-3","laca-4","laca-5"], tipo:"Laca", tag:"Efecto", ancha:true, pide:"¿Qué diseño querés?"},
+    {id:"se", nombre:"Stickers de la Selección", det:"Vinilo común premium", precio:1500, foto:"seleccion-1", fotos:["seleccion-2","seleccion-3","seleccion-4"], tipo:"Vinilo", tag:"🇦🇷", pide:"¿Qué diseño querés?"},
   ],
   planchas: [
     {id:"p12", nombre:"Plancha A4 · modelo 1", det:"Vinilo común", precio:12000, foto:"plancha-12000"},
     {id:"p8a", nombre:"Plancha A4 · modelo 2", det:"Vinilo común", precio:8000, foto:"plancha-8000-a"},
     {id:"p8b", nombre:"Plancha A4 · modelo 3", det:"Vinilo común", precio:8000, foto:"plancha-8000-b"},
     {id:"p9", nombre:"Plancha A4 · modelo 4", det:"Vinilo común", precio:9000, foto:"plancha-9000"},
+    {id:"pdu", nombre:"Plancha A4 DTF UV personalizada", det:"Armala con tus diseños: tu nombre, tu marca, tu pueblo", precio:15000, foto:"dtfp-4", fotos:["dtfp-1","dtfp-2","dtfp-3","dtfp-5","dtfp-6","dtfp-7","dtfp-8"], ancha:true, tag:"A tu gusto", pide:"¿Qué diseños querés en tu plancha?"},
   ],
   motos: [
     {id:"km", nombre:"Kits para motos", det:"Precio por kit", precio:15000, foto:"kits-motos", ancha:true, pide:"¿Para qué moto y color?"},
@@ -494,6 +496,7 @@ const CATALOGO = {
   ],
   mas: [
     {id:"ca", nombre:"Calendarios 2027", det:"Tamaño A4 · 3 por $5.000", precio:5000, unidad:"los 3", foto:"calendarios"},
+    {id:"cu", nombre:"Cuadros personalizados", det:"Con tus fotos · papel fotográfico", precio:4500, foto:"cuadros", pide:"Después mandanos las fotos por WhatsApp"},
     {id:"pu", nombre:"Pueblos de Anta", det:"Elegí tu pueblo · 6x6 cm", precio:1500, foto:"pueblos", opciones:["El Quebrachal","Macapillo","Tolloche","El Vencido","Talavera"]},
   ],
 };
@@ -502,6 +505,9 @@ const EXHIBIDOR = {R1:2000,R2:1500,R3:2000,R4:1500,R5:1500,R6:1500,R7:1500,R8:50
   R11:2000,R12:2000,R13:1500,R14:2000,R15:1500,R16:1500,R17:1500,R18:1500,R19:1500};
 const PERSO = ["perso-1","perso-3","perso-4","perso-5","perso-7","perso-6"];
 const SERVICIOS = [
+  ["✨","Nombres personalizados","Plancha A4 a completar · DTF UV y tornasolado"],
+  ["📸","Fotos polaroid",""],
+  ["🖨️","Impresiones y fotocopias","A color y en blanco y negro"],
   ["🎉","Impresiones para fiestas y eventos","Carteles de egresados y más"],
   ["🎁","Souvenirs","Cumpleaños y otros eventos"],
   ["👕","Sublimación de remeras","Y estampados en DTF textil"],
