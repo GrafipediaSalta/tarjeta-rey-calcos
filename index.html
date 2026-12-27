@@ -7,7 +7,16 @@
 <meta name="description" content="Calcos de vinilo, tornasoladas, DTF UV y con laca sectorizada. Kits para motos, planchas A4 y personalizadas. El Quebrachal, Anta, Salta. Envíos por cadete y Correo Argentino.">
 <meta property="og:title" content="Rey Calcos">
 <meta property="og:description" content="Calcos, vinilos, tornasolados y kits para motos. Armá tu pedido y mandalo por WhatsApp.">
-<meta property="og:image" content="img/vista-previa.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grafipediasalta.github.io/tarjeta-rey-calcos/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://grafipediasalta.github.io/tarjeta-rey-calcos/img/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Rey Calcos y fotos de sus calcos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://grafipediasalta.github.io/tarjeta-rey-calcos/">
 <meta name="theme-color" content="#0a2350">
 <link rel="icon" href="img/icono.png">
 <style>
@@ -20,7 +29,7 @@
   --t1:'Manrope',system-ui,sans-serif; --t2:'Manrope',system-ui,sans-serif; --t3:'Playfair Display',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:var(--t2);color:var(--blanco);background:#061634;overflow-x:hidden}
 #fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(170deg,#0d2c66 0%,#071a40 45%,#050f28 100%)}
 #fondo .au{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:deriva 22s ease-in-out infinite alternate}
@@ -95,16 +104,16 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 .stk .pie{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 0}
 .precio{font-family:var(--t1);font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy2);font-variant-numeric:tabular-nums}
 .precio small{font-family:var(--t2);font-size:12px;color:#4a5a75;font-weight:600}
-.mas{width:38px;height:38px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.mas{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;font-weight:800;cursor:pointer;display:grid;place-items:center}
 .mas.en{background:#25d366;color:#06331a;font-size:15px}
-.tag{position:absolute;top:-8px;right:-6px;background:var(--holo);background-size:300% 100%;animation:brillo 6s linear infinite;color:var(--tinta);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;transform:rotate(6deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tag{position:absolute;z-index:2;top:-8px;right:-6px;background:var(--holo);background-size:300% 100%;animation:brillo 6s linear infinite;color:var(--tinta);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;transform:rotate(6deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .ancha{grid-column:1/-1}
 .ancha .ft{aspect-ratio:3/2}
 
 /* filtros terminación */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:9px 15px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--t2)}
+.chip{flex:none;min-height:44px;padding:9px 15px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--t2)}
 .chip.on{background:#fff;color:var(--navy);border-color:#fff}
 
 /* presentación */
@@ -113,7 +122,7 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 /* exhibidor */
 .exhi{margin-top:26px;background:#fff;color:var(--tinta);border-radius:24px;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.4)}
 .exhi-cab{background:var(--navy2);color:#fff;font-family:var(--t1);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:12px;border-bottom:4px solid var(--oro)}
-.exhi img{width:100%;max-height:520px;object-fit:cover;object-position:top;cursor:zoom-in}
+.exhi img{width:100%;cursor:zoom-in}
 .exhi-pie{padding:16px}
 .exhi-pie p{margin-bottom:12px;color:#33415c}
 .exhi-pie .btn{width:100%}
@@ -136,13 +145,13 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 .tipos span{background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:6px 11px;border-radius:99px}
 
 /* servicios */
-.servs{display:grid;gap:10px}
-.serv{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;text-decoration:none}
-.serv .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--holo);background-size:300% 100%;animation:brillo 7s linear infinite;display:grid;place-items:center;font-size:22px}
-.serv b{display:block;font-size:16px}
+.servs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.serv{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px;min-height:60px;text-decoration:none}
+.serv .ic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--holo);background-size:300% 100%;animation:brillo 7s linear infinite;display:grid;place-items:center;font-size:18px}
+.serv b{display:block;font-size:15px;line-height:1.2}
+.serv:first-child{grid-column:1/-1}
 .serv small{color:var(--cielo);font-size:13px}
-.serv .fl{margin-left:auto;color:var(--celeste);font-size:22px}
-.eventos{margin-top:14px;border-radius:20px;overflow:hidden;border:6px solid #fff;cursor:zoom-in}
+.eventos{width:100%;aspect-ratio:2/1;object-fit:cover;margin-top:12px;border-radius:20px;overflow:hidden;border:6px solid #fff;cursor:zoom-in}
 
 /* horario */
 .semana{background:#fff;color:var(--tinta);border-radius:22px;overflow:hidden}
@@ -164,7 +173,7 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 .redes svg{width:22px;height:22px}
 
 footer{text-align:center;padding:40px 0 140px;color:var(--cielo);font-size:14px}
-footer a{font-weight:800;text-decoration:none;color:#fff}
+footer a{display:inline-block;padding:13px 4px;font-weight:800;text-decoration:none;color:#fff}
 
 /* ---------- Pedido ---------- */
 #barra{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;max-width:536px;margin:0 auto;
@@ -177,27 +186,43 @@ footer a{font-weight:800;text-decoration:none;color:#fff}
 #barra .btn{padding:13px 14px;font-size:15px}
 #wa-flota{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:19;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .3s}
 #wa-flota svg{width:30px;height:30px;fill:#fff}
+body.en-portada #wa-flota{opacity:0;visibility:hidden}
 body.con-pedido #wa-flota{transform:translateY(-84px)}
 
-#hoja{position:fixed;inset:0;z-index:40;background:rgba(5,15,35,.6);display:none;align-items:flex-end}
-#hoja.ver{display:flex}
-#hoja .panel{background:#fff;color:var(--tinta);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto}
-#hoja h3{font-family:var(--t1);font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
+#hoja,#elige{position:fixed;inset:0;z-index:40;background:rgba(5,15,35,.6);display:none;align-items:flex-end}
+#hoja.ver,#elige.ver{display:flex}
+#hoja .panel,#elige .panel{background:#fff;color:var(--tinta);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto}
+#hoja h3,#elige h3{font-family:var(--t1);font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
 .lin{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e5ebf4}
 .lin .n{flex:1;font-weight:700;font-size:15px}
 .lin .n small{display:block;color:#4a5a75;font-weight:600}
-.cant{display:flex;align-items:center;gap:8px}
-.cant button{width:32px;height:32px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:17px;cursor:pointer}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:17px;cursor:pointer}
 .cant b{min-width:18px;text-align:center}
 .tot{display:flex;justify-content:space-between;font-family:var(--t1);font-weight:800;font-size:20px;color:var(--navy);margin:14px 0 4px}
 .nota{font-size:13px;color:#4a5a75;margin-bottom:14px}
-#hoja .btn{width:100%}
+#hoja .btn,#elige .btn{width:100%}
 .cerrar{background:none;border:0;color:#4a5a75;font-weight:700;width:100%;padding:12px;font-size:15px;cursor:pointer;font-family:var(--t2)}
 
 /* visor */
 #visor{position:fixed;inset:0;z-index:45;background:rgba(5,15,35,.94);display:none;place-items:center;padding:18px}
 #visor.ver{display:grid}
 #visor img{max-height:86vh;border-radius:16px;border:6px solid #fff}
+
+/* accesos, elegir número o pueblo, notas del pedido */
+.accesos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.accesos .btn{min-height:46px;padding:10px 8px;font-size:15px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.num{position:relative;min-height:52px;border-radius:13px;border:2px solid #cfd9ea;background:#f4f7fc;color:var(--navy);font:800 16px/1.15 var(--t2);cursor:pointer;padding:5px 2px}
+.num small{display:block;font-weight:600;font-size:12px;color:#4a5a75}
+.num.on{background:#25d366;border-color:#25d366;color:#06331a}
+.num.on small{color:#06331a}
+.pueblos{display:grid;gap:8px;margin-bottom:10px}
+.pueblos .num{text-align:left;padding:5px 16px}
+.lin{flex-wrap:wrap}
+.lin input{flex:1 0 100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid #8b9bb5;font:500 16px var(--t2);color:var(--tinta);background:#fff}
+.lin input::placeholder{color:#5b6b86}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
 
 .aparece{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .aparece.si{opacity:1;transform:none}
@@ -238,7 +263,7 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
 .pr-stage{height:170px;display:grid;place-items:center;border-radius:16px;touch-action:none;
   background:radial-gradient(circle at 50% 40%,#21407c,#0a1c40);overflow:hidden;cursor:grab}
 .pr-calco{position:relative;padding:16px 26px;border-radius:22px;background:#fff;box-shadow:0 18px 30px rgba(0,0,0,.45);transform:rotate(-4deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s}
-.pr-calco span{display:block;font-family:var(--t3);font-style:italic;font-weight:700;font-size:44px;line-height:1.05;white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis;
+.pr-calco span{display:block;font-family:var(--t3);font-style:italic;font-weight:700;font-size:44px;line-height:1.05;white-space:nowrap;
   background:var(--fx);background-size:250% 250%;background-position:var(--bx,50%) var(--by,50%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 rgba(0,0,0,.25));padding:0 .08em}
 .pr-calco .brillo{border-radius:22px;opacity:.35}
@@ -248,7 +273,7 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
 .pr-calco.blanco{background:#111827;--fx:linear-gradient(#fff,#fff)}
 #pr-in{width:100%;margin:12px 0 10px;padding:14px 16px;border-radius:14px;border:0;font:600 16px var(--t2);background:#fff;color:var(--tinta)}
 .pr-ops{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.pr-ops button{flex:1 1 auto;padding:9px 10px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px var(--t2);cursor:pointer}
+.pr-ops button{min-height:44px;padding:9px 10px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px var(--t2);cursor:pointer}
 .pr-ops button.on{background:#fff;color:var(--navy);border-color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -278,23 +303,17 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
       <a class="btn btn-wa" id="btn-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a>
       <a class="btn btn-holo" href="#calcos">Ver catálogo</a>
     </div>
+    <div class="accesos">
+      <a class="btn" href="rey-calcos.vcf" download="Rey Calcos.vcf">Guardar contacto</a>
+      <button class="btn" id="compartir" type="button">Compartir tarjeta</button>
+    </div>
   </header>
 
   <div class="cinta" aria-hidden="true"><span id="cinta-txt"></span></div>
 
-  <!-- PRESENTACIÓN -->
-  <section class="aparece" id="presenta">
-    <p class="ojo">01 · Quiénes somos</p>
-    <h2>Conocé a <span class="holo-txt">Rey Calcos</span></h2>
-    <p class="bajada">Un emprendimiento de El Quebrachal. Dale play 🔊</p>
-    <div class="vid-pres">
-      <video id="v-pres" src="img/presentacion.mp4" poster="img/presentacion-poster.webp" playsinline preload="none" controls></video>
-    </div>
-  </section>
-
   <!-- CALCOS 6x6 -->
   <section id="calcos" class="aparece">
-    <p class="ojo">02 · Catálogo</p>
+    <p class="ojo">01 · Catálogo</p>
     <h2>Calcos <span class="holo-txt">6x6</span></h2>
     <p class="bajada">Elegí la terminación y sumalas a tu pedido.</p>
     <div class="chips" id="chips"></div>
@@ -303,42 +322,32 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
       <div class="exhi-cab">Exhibidor · <span class="it" style="text-transform:none;letter-spacing:0;font-size:20px;color:var(--oro)">Rey Calcos</span></div>
       <img src="img/exhibidor.webp" alt="Exhibidor de calcos de Rey Calcos" loading="lazy" data-zoom>
       <div class="exhi-pie">
-        <p><b>Elegí por número</b> (R1, R2, R3…). Cada calco tiene su precio: <b>$1.500</b> o <b>$2.000</b>.</p>
-        <a class="btn btn-wa" id="btn-exhi" href="#">Pedir del exhibidor</a>
+        <p><b>Tocá el número</b> de la calco que te gusta y se suma a tu pedido. Tocá la foto para verla grande.</p>
+        <div class="nums" id="g-exhi"></div>
+        <button class="btn btn-wa" id="btn-exhi" type="button">Ver mi pedido</button>
       </div>
     </div>
   </section>
 
-  <!-- VIDEOS -->
-  <section class="aparece">
-    <p class="ojo">03 · En movimiento</p>
-    <h2>Mirá cómo <span class="holo-txt">brillan</span></h2>
-    <p class="bajada">Así se ven en movimiento.</p>
-    <div class="videos">
-      <div class="vid"><video src="img/laca.mp4" poster="img/laca-poster.webp" muted loop playsinline preload="none"></video><span>Laca sectorizada</span></div>
-      <div class="vid"><video src="img/dtfuv.mp4" poster="img/dtfuv-poster.webp" muted loop playsinline preload="none"></video><span>DTF UV</span></div>
-    </div>
-  </section>
-
-  <!-- PLANCHAS -->
-  <section class="aparece">
-    <p class="ojo">04 · Planchas</p>
-    <h2>Planchas <span class="holo-txt">A4</span></h2>
-    <p class="bajada">Vinilo común. El precio cambia según la cantidad de calcos que trae cada plancha.</p>
-    <div class="grilla" id="g-planchas"></div>
-  </section>
-
   <!-- MOTOS -->
   <section class="aparece">
-    <p class="ojo">05 · Motos</p>
+    <p class="ojo">02 · Motos</p>
     <h2>Para tu <span class="holo-txt">moto</span></h2>
     <p class="bajada">Kits, cubre tanque, rayitos y vinilo de corte.</p>
     <div class="grilla" id="g-motos"></div>
   </section>
 
+  <!-- PLANCHAS -->
+  <section class="aparece">
+    <p class="ojo">03 · Planchas</p>
+    <h2>Planchas <span class="holo-txt">A4</span></h2>
+    <p class="bajada">Vinilo común. El precio cambia según la cantidad de calcos que trae cada plancha.</p>
+    <div class="grilla" id="g-planchas"></div>
+  </section>
+
   <!-- MÁS -->
   <section class="aparece">
-    <p class="ojo">06 · Más</p>
+    <p class="ojo">04 · Más</p>
     <h2>Y <span class="holo-txt">también</span></h2>
     <p class="bajada">Calendarios 2027 y calcos de los pueblos de Anta.</p>
     <div class="grilla" id="g-mas"></div>
@@ -347,7 +356,7 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
   <!-- PERSONALIZADAS -->
   <section class="aparece" id="perso">
     <div class="perso">
-      <p class="ojo">07 · Personalizadas</p>
+      <p class="ojo">05 · Personalizadas</p>
     <h2>Tu diseño, <span class="it" style="color:var(--azul)">tu calco</span></h2>
       <p>Hacemos calcos personalizadas con tu nombre, tu logo, tu escudo o la idea que tengas.</p>
       <div class="tipos"><span>Vinilo</span><span>DTF UV</span><span>Tornasolado</span></div>
@@ -356,7 +365,7 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
         <div class="pr-stage" id="pr-stage">
           <div class="pr-calco" id="pr-calco"><span id="pr-txt">Tu nombre</span><i class="brillo"></i></div>
         </div>
-        <input id="pr-in" maxlength="16" placeholder="Escribí tu nombre o tu marca" autocomplete="off">
+        <input id="pr-in" maxlength="22" placeholder="Escribí tu nombre o tu marca" autocomplete="off">
         <div class="pr-ops" id="pr-ops">
           <button data-a="holo" class="on">Tornasolado</button><button data-a="cromo">Cromado</button><button data-a="oro">Dorado</button><button data-a="blanco">Vinilo blanco</button>
         </div>
@@ -366,13 +375,34 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
     </div>
   </section>
 
+  <!-- VIDEOS -->
+  <section class="aparece">
+    <p class="ojo">06 · En movimiento</p>
+    <h2>Mirá cómo <span class="holo-txt">brillan</span></h2>
+    <p class="bajada">Así se ven en movimiento.</p>
+    <div class="videos">
+      <div class="vid"><video src="img/laca.mp4" poster="img/laca-poster.webp" muted loop playsinline preload="none"></video><span>Laca sectorizada</span></div>
+      <div class="vid"><video src="img/dtfuv.mp4" poster="img/dtfuv-poster.webp" muted loop playsinline preload="none"></video><span>DTF UV</span></div>
+    </div>
+  </section>
+
   <!-- SERVICIOS -->
   <section class="aparece">
-    <p class="ojo">08 · Servicios</p>
+    <p class="ojo">07 · Servicios</p>
     <h2>Otros <span class="holo-txt">servicios</span></h2>
     <p class="bajada">Consultá por WhatsApp y te pasamos precio.</p>
     <div class="servs" id="servs"></div>
     <img class="eventos" src="img/eventos-1.webp" alt="Carteles para egresados" data-zoom>
+  </section>
+
+  <!-- PRESENTACIÓN -->
+  <section class="aparece" id="presenta">
+    <p class="ojo">08 · Quiénes somos</p>
+    <h2>Conocé a <span class="holo-txt">Rey Calcos</span></h2>
+    <p class="bajada">Un emprendimiento de El Quebrachal. Dale play 🔊</p>
+    <div class="vid-pres">
+      <video id="v-pres" src="img/presentacion.mp4" poster="img/presentacion-poster.webp" playsinline preload="none" controls></video>
+    </div>
   </section>
 
   <!-- HORARIO -->
@@ -410,24 +440,32 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
 
   <footer>
     Rey Calcos · El Quebrachal, Anta, Salta<br>
-    Tarjeta web hecha por <a href="https://wa.me/5493873057680" target="_blank" rel="noopener">Grafipedia</a>
+    <a href="https://grafipediasalta.github.io/" target="_blank" rel="noopener">Tarjeta diseñada por Grafipedia · grafipediasalta.github.io</a>
   </footer>
 </main>
 
 <a id="wa-flota" href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></a>
 
 <div id="barra">
-  <div class="res" id="res"><b id="res-cant">0 productos</b><small id="res-tot">Tocá para ver tu pedido</small></div>
-  <a class="btn btn-wa" id="enviar" href="#">Enviar pedido</a>
+  <div class="res" id="res"><b id="res-cant">0 productos</b><small id="res-tot">Revisalo y mandalo</small></div>
+  <button class="btn btn-wa" id="enviar" type="button">Ver pedido</button>
 </div>
 
-<div id="hoja"><div class="panel">
+<div id="hoja" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="panel">
   <h3>Tu pedido</h3>
   <div id="lineas"></div>
   <div class="tot"><span>Total</span><span id="h-tot">$0</span></div>
   <p class="nota">Es un total aproximado. Te confirmamos precio y envío por WhatsApp.</p>
   <a class="btn btn-wa" id="enviar2" href="#">Enviar pedido por WhatsApp</a>
   <button class="cerrar" id="cerrar">Seguir mirando</button>
+  <button class="cerrar" id="vaciar">Vaciar pedido</button>
+</div></div>
+
+<div id="elige" role="dialog" aria-modal="true" aria-labelledby="el-tit"><div class="panel">
+  <h3 id="el-tit"></h3>
+  <p class="nota">Tocá uno o más. Cada toque suma una calco.</p>
+  <div class="pueblos" id="el-ops"></div>
+  <button class="btn btn-wa" id="el-listo" type="button">Listo</button>
 </div></div>
 
 <div id="visor"><img alt=""></div>
@@ -437,11 +475,11 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
 const WA = "5493877401953";
 const CATALOGO = {
   calcos: [
-    {id:"vb", nombre:"Vinilo blanco premium", det:"6x6 cm", precio:1500, foto:"vinilo-blanco-1", fotos:["vinilo-blanco-2"], tipo:"Vinilo"},
-    {id:"tp", nombre:"Tornasoladas premium", det:"6x6 cm", precio:1500, foto:"tornasol-premium", tipo:"Tornasolado", tag:"Brillo"},
-    {id:"ti", nombre:"Tornasoladas ice", det:"6x6 cm", precio:1500, foto:"tornasol-ice", tipo:"Tornasolado"},
-    {id:"du", nombre:"DTF UV", det:"6x6 cm", precio:1500, foto:"dtfuv", tipo:"DTF UV"},
-    {id:"la", nombre:"Con laca sectorizada", det:"6x6 cm · vinilo común o con laca", precio:1500, foto:"laca-1", fotos:["laca-2","laca-3","laca-4"], tipo:"Laca", tag:"Efecto", ancha:true},
+    {id:"vb", nombre:"Vinilo blanco premium", det:"6x6 cm", precio:1500, foto:"vinilo-blanco-1", fotos:["vinilo-blanco-2"], tipo:"Vinilo", pide:"¿Qué diseño querés?"},
+    {id:"tp", nombre:"Tornasoladas premium", det:"6x6 cm", precio:1500, foto:"tornasol-premium", tipo:"Tornasolado", tag:"Brillo", pide:"¿Qué diseño querés?"},
+    {id:"ti", nombre:"Tornasoladas ice", det:"6x6 cm", precio:1500, foto:"tornasol-ice", tipo:"Tornasolado", pide:"¿Qué diseño querés?"},
+    {id:"du", nombre:"DTF UV", det:"6x6 cm", precio:1500, foto:"dtfuv", tipo:"DTF UV", pide:"¿Qué diseño querés?"},
+    {id:"la", nombre:"Con laca sectorizada", det:"6x6 cm · vinilo común o con laca", precio:1500, foto:"laca-1", fotos:["laca-2","laca-3","laca-4"], tipo:"Laca", tag:"Efecto", ancha:true, pide:"¿Qué diseño querés?"},
   ],
   planchas: [
     {id:"p12", nombre:"Plancha A4 · modelo 1", det:"Vinilo común", precio:12000, foto:"plancha-12000"},
@@ -450,18 +488,21 @@ const CATALOGO = {
     {id:"p9", nombre:"Plancha A4 · modelo 4", det:"Vinilo común", precio:9000, foto:"plancha-9000"},
   ],
   motos: [
-    {id:"km", nombre:"Kits para motos", det:"Precio por kit", precio:15000, foto:"kits-motos", ancha:true},
+    {id:"km", nombre:"Kits para motos", det:"Precio por kit", precio:15000, foto:"kits-motos", ancha:true, pide:"¿Para qué moto y color?"},
     {id:"kw", nombre:"Kit Honda Wave NF", det:"Kit completo", precio:13000, foto:"kit-wave"},
     {id:"ky", nombre:"Kit Yamaha YBR", det:"Kit completo", precio:15000, foto:"kit-ybr"},
-    {id:"tk", nombre:"Cubre tanque", det:"Tank pad", precio:5000, foto:"tankpad"},
+    {id:"tk", nombre:"Cubre tanque", det:"Tank pad", precio:5000, foto:"tankpad", pide:"¿Qué diseño querés?"},
     {id:"ra", nombre:"Rayitos", det:"Llevando 4: $1.000 c/u", precio:1500, promo:{desde:4, precio:1000}, foto:"rayitos-1", fotos:["rayitos-2"], tag:"4 x $4.000"},
     {id:"st", nombre:"Stylo 32", det:"Vinilo de corte con cinta", precio:5000, foto:"stylo32", fotos:["corte-varios"], ancha:true},
   ],
   mas: [
     {id:"ca", nombre:"Calendarios 2027", det:"Tamaño A4 · 3 por $5.000", precio:5000, unidad:"los 3", foto:"calendarios"},
-    {id:"pu", nombre:"Pueblos de Anta", det:"El Quebrachal, Macapillo, Tolloche, El Vencido, Talavera · 6x6", precio:1500, foto:"pueblos"},
+    {id:"pu", nombre:"Pueblos de Anta", det:"Elegí tu pueblo · 6x6 cm", precio:1500, foto:"pueblos", opciones:["El Quebrachal","Macapillo","Tolloche","El Vencido","Talavera"]},
   ],
 };
+// Exhibidor: número y precio, según la etiqueta de cada calco en la foto
+const EXHIBIDOR = {R1:2000,R2:1500,R3:2000,R4:1500,R5:1500,R6:1500,R7:1500,R8:1000,R9:1500,R10:1500,
+  R11:2000,R12:2000,R13:1500,R14:2000,R15:1500,R16:1500,R17:1500,R18:1500,R19:1500};
 const PERSO = ["perso-1","perso-3","perso-4","perso-5","perso-7","perso-6"];
 const SERVICIOS = [
   ["🎉","Impresiones para fiestas y eventos","Carteles de egresados y más"],
@@ -482,8 +523,19 @@ const HORARIO = {
 const $=s=>document.querySelector(s);
 const pesos=n=>"$"+n.toLocaleString("es-AR");
 const wa=txt=>`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
-const todos=Object.values(CATALOGO).flat();
-const pedido={};
+// cada renglón del pedido tiene una clave: "vb", "pu|Macapillo", "ex|R8"
+const items={};
+Object.values(CATALOGO).flat().forEach(p=>p.opciones
+  ?p.opciones.forEach(o=>items[p.id+"|"+o]={...p,nombre:`${p.nombre}: ${o}`})
+  :items[p.id]=p);
+Object.entries(EXHIBIDOR).forEach(([n,precio])=>items["ex|"+n]={nombre:`Exhibidor ${n}`,precio});
+const pedido={},notas={};
+// el pedido queda guardado 7 días en el celular
+const GUARDA="rey-calcos-pedido";
+try{const g=JSON.parse(localStorage.getItem(GUARDA));
+  if(g&&Date.now()-g.t<7*864e5)for(const k in g.pedido)if(items[k]&&g.pedido[k]>0){pedido[k]=Math.floor(g.pedido[k]);if(g.notas[k])notas[k]=String(g.notas[k])}
+}catch(e){}
+const guardar=()=>{try{localStorage.setItem(GUARDA,JSON.stringify({t:Date.now(),pedido,notas}))}catch(e){}};
 
 // apertura
 const ap=$("#apertura");
@@ -494,7 +546,6 @@ setTimeout(entrar,4500);
 
 // enlaces de WhatsApp
 $("#btn-wa").href=$("#wa-flota").href=wa("Hola Rey Calcos! Vi tu tarjeta web y quería consultar 😊");
-$("#btn-exhi").href=wa("Hola! Quiero estas calcos del exhibidor (números): ");
 $("#btn-perso").href=wa("Hola! Quiero una calco personalizada. Te cuento la idea:");
 
 // cinta
@@ -527,7 +578,7 @@ tipos.forEach((t,i)=>{const b=document.createElement("button");b.className="chip
 PERSO.forEach(f=>{const i=document.createElement("img");i.src=`img/${f}.webp`;i.loading="lazy";i.alt="Calco personalizada";i.dataset.zoom="";$("#collage").appendChild(i)});
 // servicios
 SERVICIOS.forEach(([ic,t,s])=>{const a=document.createElement("a");a.className="serv";a.href=wa(`Hola! Quería consultar por: ${t}`);a.target="_blank";
-  a.innerHTML=`<span class="ic">${ic}</span><span><b>${t}</b>${s?`<small>${s}</small>`:""}</span><span class="fl">›</span>`;$("#servs").appendChild(a)});
+  a.innerHTML=`<span class="ic">${ic}</span><span><b>${t}</b>${s?`<small>${s}</small>`:""}</span>`;$("#servs").appendChild(a)});
 
 // horario
 const nombres=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
@@ -544,30 +595,61 @@ const {d:hoy,h:ahora}=ahoraAR();
 
 // pedido
 const subtotal=(p,c)=>c*((p.promo&&c>=p.promo.desde)?p.promo.precio:p.precio);
+const enPedido=()=>Object.keys(items).filter(k=>pedido[k]>0);
+const total=()=>enPedido().reduce((a,k)=>a+subtotal(items[k],pedido[k]),0);
+function armarMensaje(){
+  const txt="Hola Rey Calcos! Quiero hacer este pedido:\n"+enPedido().map(k=>{const p=items[k],n=(notas[k]||"").trim();
+    return `• ${pedido[k]} x ${p.nombre}${p.unidad?" ("+p.unidad+")":""} — ${pesos(subtotal(p,pedido[k]))}${p.pide?`\n   ${n?"Detalle: "+n:"Detalle: a definir"}`:""}`}).join("\n")+`\nTotal aprox: ${pesos(total())}\n¿Me confirmás disponibilidad y envío?`;
+  $("#enviar2").href=wa(txt);
+}
 function pintar(){
-  const ids=Object.keys(pedido).filter(k=>pedido[k]>0);
+  const ids=enPedido();
   const cant=ids.reduce((a,k)=>a+pedido[k],0);
-  const tot=ids.reduce((a,k)=>a+subtotal(todos.find(p=>p.id===k),pedido[k]),0);
   $("#barra").classList.toggle("ver",cant>0);document.body.classList.toggle("con-pedido",cant>0);
-  $("#res-cant").textContent=`${cant} ${cant===1?"producto":"productos"} · ${pesos(tot)}`;
-  $("#h-tot").textContent=pesos(tot);
-  document.querySelectorAll(".mas").forEach(b=>{const c=pedido[b.dataset.id]||0;b.classList.toggle("en",c>0);b.textContent=c?`×${c}`:"+"});
-  $("#lineas").innerHTML=ids.map(k=>{const p=todos.find(x=>x.id===k);const c=pedido[k];
+  $("#res-cant").textContent=`${cant} ${cant===1?"producto":"productos"} · ${pesos(total())}`;
+  $("#h-tot").textContent=pesos(total());
+  document.querySelectorAll(".mas").forEach(b=>{const id=b.dataset.id;const c=ids.filter(k=>k===id||k.startsWith(id+"|")).reduce((a,k)=>a+pedido[k],0);
+    b.classList.toggle("en",c>0);b.textContent=c?`×${c}`:"+"});
+  document.querySelectorAll(".num").forEach(b=>{const c=pedido[b.dataset.k]||0;b.classList.toggle("on",c>0);
+    b.querySelector("small").textContent=(c?`×${c} · `:"")+pesos(items[b.dataset.k].precio)});
+  $("#btn-exhi").style.display=cant?"":"none";
+  $("#lineas").innerHTML=ids.map(k=>{const p=items[k],c=pedido[k];
     const promo=p.promo&&c>=p.promo.desde?` (promo ${pesos(p.promo.precio)} c/u)`:"";
     return `<div class="lin"><div class="n">${p.nombre}<small>${pesos(subtotal(p,c))}${promo}</small></div>
-     <div class="cant"><button data-m="${k}">−</button><b>${c}</b><button data-p="${k}">+</button></div></div>`}).join("");
-  const txt="Hola Rey Calcos! Quiero hacer este pedido:\n"+ids.map(k=>{const p=todos.find(x=>x.id===k);return `• ${pedido[k]} x ${p.nombre}${p.unidad?" ("+p.unidad+")":""} — ${pesos(subtotal(p,pedido[k]))}`}).join("\n")+`\nTotal aprox: ${pesos(tot)}\n¿Me confirmás disponibilidad y envío?`;
-  $("#enviar").href=$("#enviar2").href=wa(txt);
+     <div class="cant"><button data-m="${k}" aria-label="Sacar uno">−</button><b>${c}</b><button data-p="${k}" aria-label="Sumar uno">+</button></div>
+     ${p.pide?`<input data-nota="${k}" maxlength="120" placeholder="${p.pide}" aria-label="${p.nombre}: ${p.pide}">`:""}</div>`}).join("");
+  document.querySelectorAll("[data-nota]").forEach(i=>i.value=notas[i.dataset.nota]||"");
+  armarMensaje();guardar();
 }
+const sumar=k=>{pedido[k]=(pedido[k]||0)+1;pintar()};
+const botonNum=(k,t)=>`<button class="num" type="button" data-k="${k}">${t}<small></small></button>`;
+$("#g-exhi").innerHTML=Object.keys(EXHIBIDOR).map(n=>botonNum("ex|"+n,n)).join("");
+const ver=(id,si)=>$(id).classList.toggle("ver",si);
 document.addEventListener("click",e=>{
-  const m=e.target.closest(".mas"); if(m){pedido[m.dataset.id]=(pedido[m.dataset.id]||0)+1;pintar();return}
-  if(e.target.dataset.p){pedido[e.target.dataset.p]++;pintar();return}
-  if(e.target.dataset.m){pedido[e.target.dataset.m]--;pintar();if(!Object.values(pedido).some(v=>v>0))$("#hoja").classList.remove("ver");return}
+  const m=e.target.closest(".mas");
+  if(m){const p=Object.values(CATALOGO).flat().find(x=>x.id===m.dataset.id);
+    if(p.opciones){$("#el-tit").textContent=p.nombre;$("#el-ops").innerHTML=p.opciones.map(o=>botonNum(p.id+"|"+o,o)).join("");pintar();ver("#elige",true)}
+    else sumar(p.id);return}
+  const n=e.target.closest(".num"); if(n){sumar(n.dataset.k);return}
+  if(e.target.dataset.p){sumar(e.target.dataset.p);return}
+  if(e.target.dataset.m){const k=e.target.dataset.m;pedido[k]--;if(pedido[k]<1){delete pedido[k];delete notas[k]}pintar();if(!enPedido().length)ver("#hoja",false);return}
   const ft=e.target.closest(".ft,[data-zoom]"); if(ft){abrirVisor(ft);return}
 });
-$("#res").onclick=()=>$("#hoja").classList.add("ver");
-$("#cerrar").onclick=()=>$("#hoja").classList.remove("ver");
-$("#hoja").onclick=e=>{if(e.target.id==="hoja")$("#hoja").classList.remove("ver")};
+$("#lineas").addEventListener("input",e=>{const k=e.target.dataset.nota;if(k){notas[k]=e.target.value;armarMensaje();guardar()}});
+["#res","#enviar","#btn-exhi"].forEach(b=>$(b).onclick=()=>ver("#hoja",true));
+$("#cerrar").onclick=()=>ver("#hoja",false);
+$("#el-listo").onclick=()=>ver("#elige",false);
+$("#vaciar").onclick=()=>{[pedido,notas].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));pintar();ver("#hoja",false)};
+["#hoja","#elige"].forEach(h=>$(h).onclick=e=>{if(e.target===$(h))ver(h,false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")["#hoja","#elige","#visor"].forEach(h=>ver(h,false))});
+
+// compartir
+$("#compartir").onclick=async()=>{
+  const url=location.origin+location.pathname,b=$("#compartir");
+  if(navigator.share){try{await navigator.share({title:"Rey Calcos",text:"Mirá la tarjeta de Rey Calcos",url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(url);b.textContent="Link copiado ✓";setTimeout(()=>b.textContent="Compartir tarjeta",2200)}
+  catch(e){open("https://wa.me/?text="+encodeURIComponent("Mirá la tarjeta de Rey Calcos: "+url),"_blank")}
+};
 
 // visor (con varias fotos: tocá para pasar)
 let fotosV=[],iV=0;
@@ -578,6 +660,8 @@ $("#visor").onclick=()=>{iV++;if(iV>=fotosV.length){$("#visor").classList.remove
 // videos: se reproducen al verse
 const ov=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()),{threshold:.4});
 document.querySelectorAll(".vid video").forEach(v=>ov.observe(v));
+// el botón flotante aparece al pasar la portada (ahí ya hay un botón de WhatsApp)
+new IntersectionObserver(es=>document.body.classList.toggle("en-portada",es[0].isIntersecting),{threshold:.15}).observe($(".portada"));
 // aparición
 const oa=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("si");oa.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll(".aparece").forEach(s=>oa.observe(s));
@@ -606,7 +690,11 @@ addEventListener("scroll",alScroll,{passive:true});alScroll();
 // probador de calco personalizada
 let acabado="holo";
 const nombresAc={holo:"tornasolado",cromo:"cromado",oro:"dorado",blanco:"vinilo blanco"};
-function prActualizar(){const v=$("#pr-in").value.trim();$("#pr-txt").textContent=v||"Tu nombre";
+// achica la letra hasta que el nombre entre completo
+function prAjustar(){const t=$("#pr-txt"),max=$("#pr-stage").clientWidth-80;let f=44;t.style.fontSize=f+"px";
+  while(f>13&&t.offsetWidth>max)t.style.fontSize=--f+"px"}
+addEventListener("resize",prAjustar);if(document.fonts)document.fonts.ready.then(prAjustar);
+function prActualizar(){const v=$("#pr-in").value.trim();$("#pr-txt").textContent=v||"Tu nombre";prAjustar();
   $("#btn-perso").href=wa(v?`Hola! Quiero una calco personalizada que diga "${v}", estilo ${nombresAc[acabado]}. ¿Me pasás precio?`:"Hola! Quiero una calco personalizada. Te cuento la idea:")}
 $("#pr-in").addEventListener("input",prActualizar);
 $("#pr-ops").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;acabado=b.dataset.a;
