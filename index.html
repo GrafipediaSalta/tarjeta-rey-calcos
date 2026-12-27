@@ -115,6 +115,11 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 .chip{flex:none;min-height:44px;padding:9px 15px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--t2)}
 .chip.on{background:#fff;color:var(--navy);border-color:#fff}
 
+/* alias */
+.alias{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;background:#fff;color:var(--tinta);border-radius:14px;padding:12px 14px}
+.alias small{display:block;color:#4a5a75;font-size:12px;font-weight:600}
+.alias b{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;margin:1px 0}
+.alias button{flex:none;border:0;border-radius:99px;background:var(--navy);color:#fff;font:700 14px var(--t2);padding:10px 16px;cursor:pointer}
 /* presentación */
 .vid-pres{border-radius:24px;overflow:hidden;border:7px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.45);background:#000;max-width:360px;margin:0 auto;transform:rotate(-1.5deg)}
 .vid-pres video{width:100%;aspect-ratio:432/660;object-fit:cover}
@@ -427,6 +432,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="caja">
         <h3>💵 Pagos</h3>
         <p>Efectivo y transferencia.</p>
+        <div class="alias"><div><small>Alias</small><b id="alias-txt">rey.calcoss</b><small>Titular: Gustavo Nicolás Herrera</small></div><button id="copiar-alias" type="button">Copiar</button></div>
       </div>
       <div class="redes">
         <a href="https://www.instagram.com/rey.calcos_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1-3.6.2-5.6 2.2-5.8 5.8C2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.7.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.3 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.3-3.9 4-4 1-.1 1.3-.1 4-.1Z"/></svg>Instagram</a>
@@ -505,7 +511,8 @@ const EXHIBIDOR = {R1:2000,R2:1500,R3:2000,R4:1500,R5:1500,R6:1500,R7:1500,R8:50
   R11:2000,R12:2000,R13:1500,R14:2000,R15:1500,R16:1500,R17:1500,R18:1500,R19:1500};
 const PERSO = ["perso-1","perso-3","perso-4","perso-5","perso-7","perso-6"];
 const SERVICIOS = [
-  ["✨","Nombres personalizados","Plancha A4 a completar · DTF UV y tornasolado"],
+  ["🏍️","Accesorios para tu moto","Manoplas, cubre tuerca, cubre patente, llaveros, posa pie Protaper y más"],
+  ["✨","Nombres personalizados","Plancha A4 a completar"],
   ["📸","Fotos polaroid",""],
   ["🖨️","Impresiones y fotocopias","A color y en blanco y negro"],
   ["🎉","Impresiones para fiestas y eventos","Carteles de egresados y más"],
@@ -669,6 +676,7 @@ new IntersectionObserver(es=>document.body.classList.toggle("en-portada",es[0].i
 const oa=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("si");oa.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll(".aparece").forEach(s=>oa.observe(s));
 pintar();
+$("#copiar-alias").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("rey.calcoss");b.textContent="¡Copiado!"}catch(_){const r=document.createRange();r.selectNode($("#alias-txt"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Seleccionado"}setTimeout(()=>b.textContent="Copiar",2000)};
 
 // ======== v3 ========
 // inclinación tipo calco holográfica (toque/mouse y giroscopio)
