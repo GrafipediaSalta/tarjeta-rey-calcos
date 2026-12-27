@@ -31,20 +31,19 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:var(--t2);color:var(--blanco);background:#061634;overflow-x:hidden}
-#fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(170deg,#0d2c66 0%,#071a40 45%,#050f28 100%)}
-#fondo .au{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:deriva 22s ease-in-out infinite alternate}
-#fondo .a1{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,#2f7fe6 0,transparent 65%)}
-#fondo .a2{width:55vmax;height:55vmax;right:-22vmax;top:25vh;background:radial-gradient(circle,#7c5cf0 0,transparent 65%);opacity:.38;animation-duration:28s}
-#fondo .a3{width:50vmax;height:50vmax;left:-10vmax;bottom:-25vmax;background:radial-gradient(circle,#38c6e8 0,transparent 65%);opacity:.32;animation-duration:32s}
-#fondo .a4{width:30vmax;height:30vmax;right:-5vmax;top:-8vmax;background:radial-gradient(circle,#e7b53c 0,transparent 65%);opacity:.22;animation-duration:26s}
-@keyframes deriva{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+/* fondo quieto en una sola capa: el celular lo dibuja una vez y no lo repite al deslizar */
+#fondo{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;transform:translateZ(0);background:
+  radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(2,8,22,.5) 100%),
+  radial-gradient(circle 34vmax at 95% 5%,rgba(231,181,60,.13),transparent 70%),
+  radial-gradient(circle 52vmax at 10% 14%,rgba(47,127,230,.5),transparent 72%),
+  radial-gradient(circle 44vmax at 100% 58%,rgba(124,92,240,.3),transparent 72%),
+  radial-gradient(circle 42vmax at 15% 100%,rgba(56,198,232,.22),transparent 72%),
+  linear-gradient(170deg,#0d2c66 0%,#071a40 45%,#050f28 100%)}
 #fondo .rayos{position:absolute;left:50%;top:-40vmax;width:160vmax;height:160vmax;margin-left:-80vmax;opacity:.07;
   background:repeating-conic-gradient(from 0deg,#fff 0deg 2deg,transparent 2deg 12deg);
-  -webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:gira 120s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-#fondo .grano{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#fondo .vi{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(2,8,22,.55) 100%)}
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
+/* lo que no se ve no se anima */
+.quieta,.quieta *,.quieta::before{animation-play-state:paused!important}
 section{position:relative}
 section::before{content:"";position:absolute;left:-18px;right:-18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(126,232,250,.35),rgba(167,139,250,.35),transparent)}
 .portada+.cinta+section::before{display:none}
@@ -54,7 +53,7 @@ a{color:inherit}
 section{padding:46px 0 10px}
 h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-spacing:-.025em;margin-bottom:8px}
 .it{font-family:var(--t3);font-style:italic;font-weight:600;letter-spacing:0;font-size:1.08em}
-.holo-txt{font-family:var(--t3);font-style:italic;font-weight:600;letter-spacing:0;font-size:1.08em;padding-right:.02em;background:var(--holo);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite}
+.holo-txt{font-family:var(--t3);font-style:italic;font-weight:600;letter-spacing:0;font-size:1.08em;padding-right:.02em;background:var(--holo);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes brillo{to{background-position:300% 0}}
 .bajada{color:var(--cielo);font-size:16px;margin-bottom:22px}
 
@@ -106,7 +105,7 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 .precio small{font-family:var(--t2);font-size:12px;color:#4a5a75;font-weight:600}
 .mas{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;font-weight:800;cursor:pointer;display:grid;place-items:center}
 .mas.en{background:#25d366;color:#06331a;font-size:15px}
-.tag{position:absolute;z-index:2;top:-8px;right:-6px;background:var(--holo);background-size:300% 100%;animation:brillo 6s linear infinite;color:var(--tinta);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;transform:rotate(6deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tag{position:absolute;z-index:2;top:-8px;right:-6px;background:var(--holo);background-size:300% 100%;color:var(--tinta);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;transform:rotate(6deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .ancha{grid-column:1/-1}
 .ancha .ft{aspect-ratio:3/2}
 
@@ -134,7 +133,7 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 
 /* personalizadas */
 .perso{background:#fff;color:var(--tinta);border-radius:26px;padding:22px 18px;position:relative;overflow:hidden}
-.perso::before{content:"";position:absolute;inset:0;background:var(--holo);opacity:.18;background-size:300% 100%;animation:brillo 8s linear infinite}
+.perso::before{content:"";position:absolute;inset:0;background:var(--holo);opacity:.18;background-size:300% 100%}
 .perso>*{position:relative}
 .perso h2{color:var(--navy)}
 .perso p{color:#33415c;margin-bottom:16px}
@@ -146,8 +145,8 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 
 /* servicios */
 .servs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.serv{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px;min-height:60px;text-decoration:none}
-.serv .ic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--holo);background-size:300% 100%;animation:brillo 7s linear infinite;display:grid;place-items:center;font-size:18px}
+.serv{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px;min-height:60px;text-decoration:none}
+.serv .ic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--holo);background-size:300% 100%;display:grid;place-items:center;font-size:18px}
 .serv b{display:block;font-size:15px;line-height:1.2}
 .serv:first-child{grid-column:1/-1}
 .serv small{color:var(--cielo);font-size:13px}
@@ -164,7 +163,7 @@ h2{font-family:var(--t1);font-weight:800;font-size:31px;line-height:1.08;letter-
 
 /* dónde */
 .info{display:grid;gap:12px}
-.caja{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px}
+.caja{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px}
 .caja h3{font-family:var(--t1);font-weight:700;font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
 .caja p{color:var(--cielo)}
 .caja .btn{margin-top:14px;background:#fff;color:var(--navy)}
@@ -224,8 +223,8 @@ body.con-pedido #wa-flota{transform:translateY(-84px)}
 .lin input::placeholder{color:#5b6b86}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
 
-.aparece{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.aparece.si{opacity:1;transform:none}
+.aparece>.ojo,.aparece>h2,.aparece>.bajada{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.aparece.si>*{opacity:1;transform:none}
 
 /* ======== v3: foil, escena, probador ======== */
 .ojo{font-weight:700;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--celeste);margin-bottom:10px;opacity:.9}
@@ -235,10 +234,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .portada .sub{color:var(--cielo);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;max-width:320px;margin:14px auto 0;line-height:1.45}
 .escena{position:relative;height:330px;margin:0 -18px 8px;perspective:900px}
 .foil{position:absolute;left:50%;top:50%;width:270px;height:230px;margin:-115px 0 0 -135px;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;transform-style:preserve-3d;
-  filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,.55));animation:entra 1s .3s both}
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;will-change:transform;animation:entra 1s .3s both}
 @keyframes entra{from{transform:scale(.6) rotate(-20deg);opacity:0}}
-.foil img{width:100%;height:100%;object-fit:contain}
+.foil img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,.55));}
 .foil .brillo{-webkit-mask:url(img/logo-rey.webp) center/contain no-repeat;mask:url(img/logo-rey.webp) center/contain no-repeat;border-radius:0}
 .brillo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;opacity:.7;
   background:radial-gradient(circle at var(--mx,30%) var(--my,30%),rgba(255,255,255,.9) 0,rgba(255,255,255,0) 35%),
@@ -251,11 +249,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .flot.f3{left:9%;bottom:4%;--rt:9deg;width:70px;height:70px;animation-delay:-4s}
 .flot.f4{right:8%;bottom:0;--rt:-8deg;border-radius:50%;width:92px;height:92px;animation-delay:-1s}
 @keyframes flota2{50%{margin-top:-10px}}
-/* reflejo holográfico en todas las fotos al deslizar */
+/* reflejo tornasolado: pasa una vez cuando la foto aparece */
 .stk .ft{position:relative}
-.stk .ft::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
-  background:linear-gradient(120deg,transparent 30%,rgba(126,232,250,.9) 42%,rgba(249,168,212,.9) 50%,rgba(253,230,138,.9) 58%,transparent 70%);
-  background-size:300% 300%;background-position:var(--sh,0%) 50%}
+.stk .ft::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;transform:translateX(-101%);
+  background:linear-gradient(115deg,transparent 20%,rgba(126,232,250,.55) 40%,rgba(249,168,212,.6) 50%,rgba(253,230,138,.55) 60%,transparent 80%)}
+.stk.vista .ft::after{transform:translateX(101%);transition:transform 1.1s .15s ease-out}
 /* probador */
 .probador{background:linear-gradient(160deg,#0d2c66,#061634);border-radius:22px;padding:14px;margin-bottom:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .pr-cab{color:#fff;font-weight:800;font-size:15px;margin:2px 4px 12px}
@@ -279,8 +277,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 </head>
 <body>
-<div id="fondo" aria-hidden="true"><div class="rayos"></div><div class="au a1"></div><div class="au a2"></div><div class="au a3"></div><div class="au a4"></div><div class="grano"></div><div class="vi"></div></div>
-
+<div id="fondo" aria-hidden="true"><div class="rayos"></div></div>
 <div id="apertura" role="button" aria-label="Entrar">
   <div class="calco-ap"><img src="img/logo-rey.webp" alt="Rey Calcos"></div>
   <div class="ap-txt" id="saltar">Tocá para despegar</div>
@@ -290,10 +287,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <header class="portada">
     <div class="estado" id="estado"><i></i><span>Viendo horario…</span></div>
     <div class="escena" id="escena">
-      <img class="flot f1" src="img/laca-3.webp" alt="" data-v="-.18">
-      <img class="flot f2" src="img/perso-7.webp" alt="" data-v=".12">
-      <img class="flot f3" src="img/tornasol-premium.webp" alt="" data-v="-.08">
-      <img class="flot f4" src="img/perso-5.webp" alt="" data-v=".2">
+      <img class="flot f1" src="img/mini/laca-3.webp" alt="" data-v="-.18">
+      <img class="flot f2" src="img/mini/perso-7.webp" alt="" data-v=".12">
+      <img class="flot f3" src="img/mini/tornasol-premium.webp" alt="" data-v="-.08">
+      <img class="flot f4" src="img/mini/perso-5.webp" alt="" data-v=".2">
       <div class="foil" id="foil"><img src="img/logo-rey.webp" alt="Logo de Rey Calcos"><i class="brillo"></i></div>
     </div>
     <p class="ojo">Calcos · Vinilos · Tornasolados</p>
@@ -559,7 +556,7 @@ function tarjeta(p){
   d.className="stk"+(p.ancha?" ancha":"");
   d.dataset.tipo=p.tipo||"";
   d.innerHTML=`${p.tag?`<span class="tag">${p.tag}</span>`:""}
-   <div class="ft" data-fotos="${[p.foto,...(p.fotos||[])].join(",")}"><img loading="lazy" src="img/${p.foto}.webp" alt="${p.nombre}"></div>
+   <div class="ft" data-fotos="${[p.foto,...(p.fotos||[])].join(",")}"><img loading="lazy" decoding="async" src="img/${p.ancha?"":"mini/"}${p.foto}.webp" alt="${p.nombre}"></div>
    <h3>${p.nombre}</h3><div class="det">${p.det||""}</div>
    <div class="pie"><span class="precio">${pesos(p.precio)} <small>${p.unidad||"c/u"}</small></span>
    <button class="mas" data-id="${p.id}" aria-label="Sumar ${p.nombre}">+</button></div>`;
@@ -575,7 +572,7 @@ tipos.forEach((t,i)=>{const b=document.createElement("button");b.className="chip
    document.querySelectorAll("#g-calcos .stk").forEach(s=>s.style.display=(t==="Todas"||s.dataset.tipo===t)?"":"none")};
   $("#chips").appendChild(b)});
 // collage
-PERSO.forEach(f=>{const i=document.createElement("img");i.src=`img/${f}.webp`;i.loading="lazy";i.alt="Calco personalizada";i.dataset.zoom="";$("#collage").appendChild(i)});
+PERSO.forEach(f=>{const i=document.createElement("img");i.loading="lazy";i.decoding="async";i.src=`img/mini/${f}.webp`;i.alt="Calco personalizada";i.dataset.fotos=f;i.dataset.zoom="";$("#collage").appendChild(i)});
 // servicios
 SERVICIOS.forEach(([ic,t,s])=>{const a=document.createElement("a");a.className="serv";a.href=wa(`Hola! Quería consultar por: ${t}`);a.target="_blank";
   a.innerHTML=`<span class="ic">${ic}</span><span><b>${t}</b>${s?`<small>${s}</small>`:""}</span>`;$("#servs").appendChild(a)});
@@ -679,14 +676,26 @@ function inclinar(el,stage){
 }
 const setFoil=inclinar($("#foil"),$("#escena"));
 const setPr=inclinar($("#pr-calco"),$("#pr-stage"));
-window.addEventListener("deviceorientation",e=>{if(e.gamma==null)return;const x=.5+Math.max(-30,Math.min(30,e.gamma))/60,y=.5+Math.max(-30,Math.min(30,(e.beta||45)-45))/60;setFoil(x,y)});
-// sin interacción: el brillo se pasea solo
-let t0=0,quieto=true;["pointermove","touchstart"].forEach(ev=>document.addEventListener(ev,()=>quieto=false,{once:true}));
-(function auto(t){if(quieto){const a=t/1600;setFoil(.5+Math.cos(a)*.35,.5+Math.sin(a)*.3);setPr(.5+Math.cos(a*1.3)*.4,.5+Math.sin(a*1.3)*.3)}requestAnimationFrame(auto)})(0);
-// paralaje de calcos flotantes + reflejo de las fotos
-const flots=[...document.querySelectorAll(".flot")];
-const alScroll=()=>{const y=scrollY;flots.forEach(f=>f.style.setProperty("--py",y*+f.dataset.v+"px"));document.documentElement.style.setProperty("--sh",(y/12)%300+"%")};
-addEventListener("scroll",alScroll,{passive:true});alScroll();
+// el brillo del logo solo trabaja con la portada a la vista y el dedo quieto
+let enPortada=true,enProbador=false,ultScroll=0,ultGiro=0;
+window.addEventListener("deviceorientation",e=>{const ya=performance.now();if(e.gamma==null||!enPortada||ya-ultScroll<200||ya-ultGiro<33)return;ultGiro=ya;const x=.5+Math.max(-30,Math.min(30,e.gamma))/60,y=.5+Math.max(-30,Math.min(30,(e.beta||45)-45))/60;setFoil(x,y)});
+// sin interacción: el brillo se pasea solo, y se apaga al primer toque
+let quieto=true,girando=false;["pointermove","touchstart"].forEach(ev=>document.addEventListener(ev,()=>quieto=false,{once:true,passive:true}));
+function auto(t){if(!quieto||!(enPortada||enProbador)||matchMedia("(prefers-reduced-motion:reduce)").matches){girando=false;return}
+  const a=t/1600;if(enPortada)setFoil(.5+Math.cos(a)*.35,.5+Math.sin(a)*.3);if(enProbador)setPr(.5+Math.cos(a*1.3)*.4,.5+Math.sin(a*1.3)*.3);requestAnimationFrame(auto)}
+const arrancar=()=>{if(!girando){girando=true;requestAnimationFrame(auto)}};
+new IntersectionObserver(es=>{enPortada=es[0].isIntersecting;arrancar()}).observe($("#escena"));
+new IntersectionObserver(es=>{enProbador=es[0].isIntersecting;arrancar()}).observe($("#pr-stage"));
+// pausa las animaciones de las secciones que no se ven
+const oq=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle("quieta",!x.isIntersecting)),{rootMargin:"60px"});
+document.querySelectorAll(".portada,.cinta,section").forEach(e=>oq.observe(e));
+// reflejo de cada foto, una sola vez
+const of=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vista");of.unobserve(x.target)}}),{threshold:.5});
+document.querySelectorAll(".stk").forEach(e=>of.observe(e));
+// paralaje de las calcos flotantes, solo con la portada a la vista
+const flots=[...document.querySelectorAll(".flot")];let pend=false;
+addEventListener("scroll",()=>{ultScroll=performance.now();if(pend||!enPortada)return;pend=true;
+  requestAnimationFrame(()=>{pend=false;const y=scrollY;flots.forEach(f=>f.style.setProperty("--py",y*+f.dataset.v+"px"))})},{passive:true});
 // probador de calco personalizada
 let acabado="holo";
 const nombresAc={holo:"tornasolado",cromo:"cromado",oro:"dorado",blanco:"vinilo blanco"};
