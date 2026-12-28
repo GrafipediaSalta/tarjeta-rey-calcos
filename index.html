@@ -351,7 +351,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <section class="aparece">
     <p class="ojo">04 · Más</p>
     <h2>Y <span class="holo-txt">también</span></h2>
-    <p class="bajada">Cuadros con tus fotos, calendarios 2027 y calcos de los pueblos de Anta.</p>
+    <p class="bajada">Cuadros con tus fotos, calendarios 2027, calcos de los pueblos de Anta, llaveros, accesorios y packs.</p>
     <div class="grilla" id="g-mas"></div>
   </section>
 
@@ -496,14 +496,21 @@ const CATALOGO = {
     {id:"km", nombre:"Kits para motos", det:"Precio por kit", precio:15000, foto:"kits-motos", ancha:true, pide:"¿Para qué moto y color?"},
     {id:"kw", nombre:"Kit Honda Wave NF", det:"Kit completo", precio:13000, foto:"kit-wave"},
     {id:"ky", nombre:"Kit Yamaha YBR", det:"Kit completo", precio:15000, foto:"kit-ybr"},
+    {id:"kt", nombre:"Kit Honda CG Titan 150", det:"Kit completo", precio:15000, foto:"kit-titan"},
+    {id:"k1", nombre:"Kit Honda Wave 110 S", det:"Kit completo", precio:15000, foto:"kit-wave-110"},
     {id:"tk", nombre:"Cubre tanque", det:"Tank pad", precio:5000, foto:"tankpad", pide:"¿Qué diseño querés?"},
     {id:"ra", nombre:"Rayitos", det:"Llevando 4: $1.000 c/u", precio:1500, promo:{desde:4, precio:1000}, foto:"rayitos-1", fotos:["rayitos-2"], tag:"4 x $4.000"},
-    {id:"st", nombre:"Stylo 32", det:"Vinilo de corte con cinta", precio:5000, foto:"stylo32", fotos:["corte-varios"], ancha:true},
+    {id:"st", nombre:"Calcos con cinta", det:"Osascorte, Stylo 32 y Pobre pero rico · vinilo de corte", precio:5000, foto:"stylo32", fotos:["osascorte-cinta","cinta-varios","corte-varios"], ancha:true, pide:"¿Cuál querés y en qué color?"},
+    {id:"os", nombre:"Osascorte sin cinta", det:"Con fondo", precio:3500, foto:"osascorte", ancha:true, pide:"¿Qué color querés?"},
   ],
   mas: [
     {id:"ca", nombre:"Calendarios 2027", det:"Tamaño A4 · 3 por $5.000", precio:5000, unidad:"los 3", foto:"calendarios"},
     {id:"cu", nombre:"Cuadros personalizados", det:"Con tus fotos · papel fotográfico", precio:4500, foto:"cuadros", pide:"Después mandanos las fotos por WhatsApp"},
     {id:"pu", nombre:"Pueblos de Anta", det:"Elegí tu pueblo · 6x6 cm", precio:1500, foto:"pueblos", opciones:["El Quebrachal","Macapillo","Tolloche","El Vencido","Talavera"]},
+    {id:"ll", nombre:"Llaveros", det:"De cinta", precio:4000, foto:"llaveros", pide:"¿Qué modelo querés?"},
+    {id:"pa", nombre:"Palanca de cambio", det:"", precio:15000, foto:"palanca"},
+    {id:"cp", nombre:"Cubre patente", det:"Para auto y camioneta", precio:25000, foto:"cubre-patente"},
+    {id:"pk", nombre:"Pack de 120 calcos", det:"", precio:50000, unidad:"el pack", foto:"pack-120", ancha:true},
   ],
 };
 // Exhibidor: número y precio, según la etiqueta de cada calco en la foto
